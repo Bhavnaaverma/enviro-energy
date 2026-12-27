@@ -48,7 +48,6 @@
   p { text-wrap: pretty; }
   :focus-visible { outline: 3px solid var(--color-forest); outline-offset: 3px; }
   .on-dark :focus-visible { outline-color: var(--color-lime); }
-  .on-dark .on-light :focus-visible { outline-color: var(--color-forest); }
   .font-semibold:not(.font-head), strong:not(.font-head) { font-family: var(--font-rupee), var(--font-mukta-bold), system-ui, sans-serif; }
   button, summary, input[type="range"] { cursor: pointer; }
 }
@@ -68,14 +67,11 @@
   @variant xl { padding-block: 136px; }
 }
 
-/* Phones: keep the chosen part of the hero drawing centred. */
-.hero-scene {
-  @variant max-md { margin-left: 50%; transform: translateX(var(--shift)); transition: transform 350ms ease-out; }
+/* Darkens the hero photo behind the text only, so the photo stays clear elsewhere. */
+.hero-shade {
+  background: linear-gradient(to top, rgb(6 40 21 / .92) 28%, rgb(6 40 21 / .6) 62%, rgb(6 40 21 / .08));
+  @variant md { background: linear-gradient(to right, rgb(6 40 21 / .92) 18%, rgb(6 40 21 / .72) 42%, rgb(6 40 21 / .12) 74%); }
 }
-
-/* Hero energy line: draws once, then stays. */
-.hero-reveal { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.8s 0.2s ease-out forwards; }
-@keyframes draw { to { stroke-dashoffset: 0; } }
 
 .range { accent-color: var(--color-lime); width: 100%; height: 44px; }
 
@@ -86,5 +82,4 @@ details[open] > summary .faq-icon { transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .hero-reveal { stroke-dashoffset: 0; }
 }

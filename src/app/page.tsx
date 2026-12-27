@@ -5,7 +5,7 @@ import { Faq } from "@/components/Faq";
 import { Hero } from "@/components/Hero";
 import { Icon, type IconName } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
-import { ProjectIllustration } from "@/components/ProjectIllustration";
+import { Photo, type PhotoName } from "@/components/Photo";
 import { SolarCalculator } from "@/components/SolarCalculator";
 import { company } from "@/content/company";
 import { homeFaqs, steps } from "@/content/home";
@@ -48,35 +48,18 @@ const organization = {
   ],
 };
 
-function ServiceLink({ href, icon, name, text, className, muted, children }: { children?: React.ReactNode; href: string; icon: IconName; name: string; text: string; className: string; muted: string }) {
+function ServiceCard({ href, photo, name, text, wide = false }: { href: string; photo: PhotoName; name: string; text: string; wide?: boolean }) {
   return (
-    <Link href={href} className={`group flex min-h-[250px] flex-col justify-between gap-8 rounded-card p-7 md:p-9 ${className}`}>
-      <span className="flex items-start justify-between">
-        <Icon name={icon} size={40} />
-        <Icon name="arrow" size={26} className="transition-transform duration-150 group-hover:translate-x-1" />
+    <Link href={href} className={`group flex flex-col overflow-hidden rounded-[20px] border border-line bg-white ${wide ? "lg:col-span-2 lg:grid lg:grid-cols-[1.6fr_1fr]" : ""}`}>
+      <span className={`block overflow-hidden ${wide ? "aspect-video lg:aspect-auto lg:min-h-[380px]" : "aspect-video"}`}>
+        <Photo name={photo} alt="" sizes={wide ? "(max-width: 1023px) 100vw, 800px" : "(max-width: 1023px) 100vw, 640px"} className="size-full transition-transform duration-500 group-hover:scale-[1.03]" />
       </span>
-      {children}
-      <span>
+      <span className="flex flex-col justify-center p-6 md:p-8">
         <h3 className="text-h3">{name}</h3>
-        <span className={`mt-2 block max-w-[46ch] ${muted}`}>{text}</span>
+        <span className="mt-2 block text-ink-muted">{text}</span>
+        <span className="mt-5 inline-flex items-center gap-2 font-semibold text-forest group-hover:underline">Learn more <Icon name="arrow" /></span>
       </span>
     </Link>
-  );
-}
-
-/** Rows of panels in perspective, for the large solar tile. */
-function PanelField() {
-  return (
-    <svg viewBox="0 0 640 210" aria-hidden="true" className="w-full" fill="rgba(140,198,63,.16)" stroke="#8CC63F" strokeWidth="1.8" strokeLinejoin="round">
-      <circle cx="560" cy="34" r="16" fill="#F2A900" stroke="none" />
-      {[0, 1, 2].map((row) => {
-        const w = 84 + row * 14, h = 30 + row * 10, y = 60 + row * 48, start = 100 - row * 44;
-        return Array.from({ length: 5 }, (_, i) => {
-          const x = start + i * (w + 6);
-          return <path key={`${row}-${i}`} d={`M${x} ${y + h}l22-${h}h${w - 22}l-22 ${h}zM${x + 11} ${y + h / 2}h${w - 22}M${x + (w - 22) / 2} ${y + h}l22-${h}`} />;
-        });
-      })}
-    </svg>
   );
 }
 
@@ -85,26 +68,23 @@ export default function Home() {
     <>
       <JsonLd data={organization} />
 
-      <section className="on-dark overflow-hidden bg-forest text-white">
+      <section>
         <Hero page={PAGE}>
-          <div>
-            <h1 className="text-display xl:text-[4.5rem]">
-              <span className="block">Clean Energy.</span>
-              <span className="mt-2 -ml-1 inline-block whitespace-nowrap rounded-full border-2 border-lime px-[0.4em] pb-[0.1em]">Better Future.</span>
-            </h1>
-            <p className="mt-5 max-w-[46ch] text-lead text-mint md:mt-7">
+          <div className="max-w-[620px]">
+            <h1 className="text-display xl:text-[4.5rem]">Clean Energy. <span className="block">Better Future.</span></h1>
+            <p className="mt-4 text-lead md:mt-6">
               Rooftop solar for homes and factories, solar panels for dealers, and EV charging sites. From Delhi, across North India.
             </p>
-            <Link href="/projects/" className="mt-5 inline-flex min-h-11 max-md:hidden items-center gap-2 font-semibold underline decoration-lime decoration-2 underline-offset-[6px] hover:text-lime">
+            <Link href="/projects/" className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-2 underline-offset-[6px] hover:text-lime max-md:hidden">
               See our completed projects <Icon name="arrow" />
             </Link>
           </div>
         </Hero>
-        <ul className="shell grid gap-6 py-9 md:grid-cols-3 md:gap-8">
+        <ul className="shell grid gap-5 pt-9 md:grid-cols-3 md:gap-8 md:pt-10">
           {proof.map((p) => (
-            <li key={p.title} className="flex items-start gap-4">
-              <Icon name={p.icon} size={30} className="mt-0.5 text-lime" />
-              <p><strong className="block font-head font-semibold">{p.title}</strong><span className="text-small text-mint">{p.text}</span></p>
+            <li key={p.title} className="flex items-start gap-3.5">
+              <Icon name={p.icon} size={28} className="mt-0.5 text-leaf" />
+              <p><strong className="block font-head font-semibold">{p.title}</strong><span className="text-small text-ink-muted">{p.text}</span></p>
             </li>
           ))}
         </ul>
@@ -117,11 +97,12 @@ export default function Home() {
             Enviro Energy Limited is a solar company in Pitampura, New Delhi. We design and install solar for homes from 3 kW, factories and schools, supply solar panels and inverters to dealers and installers, and develop EV charging sites with landowners on a revenue-sharing model.
           </p>
         </div>
-        <div className="grid gap-4 lg:grid-cols-12 lg:grid-rows-2">
-          <ServiceLink href="/solar/" icon="sun" name="Solar installation" text="Design, supply, installation and commissioning for homes, factories, schools and offices, with net metering and maintenance." className="on-dark bg-forest text-white lg:col-span-7 lg:row-span-2" muted="text-mint"><PanelField /></ServiceLink>
-          <ServiceLink href="/solar-panels/" icon="panel" name="Panel and inverter supply" text="Avaada 720 Wp panels as an Authorised Seller, plus other panel and inverter brands for dealers and installers." className="bg-mint text-ink lg:col-span-5" muted="text-ink" />
-          <ServiceLink href="/ev-charging/" icon="ev" name="EV charging" text="Sites in development. Host a charging station on your land and share the revenue." className="border border-line bg-white text-ink lg:col-span-5" muted="text-ink-muted" />
+        <div className="grid gap-5 lg:grid-cols-2">
+          <ServiceCard wide href="/solar/" photo="home" name="Solar installation" text="Design, supply, installation and commissioning for homes, factories, schools and offices, with net metering and maintenance." />
+          <ServiceCard href="/solar-panels/" photo="panels" name="Panel and inverter supply" text="Avaada 720 Wp panels as an Authorised Seller, plus other panel and inverter brands for dealers and installers." />
+          <ServiceCard href="/ev-charging/" photo="ev" name="EV charging" text="Sites in development. Host a charging station on your land and share the revenue." />
         </div>
+        <p className="mt-5 text-small text-ink-muted">Images are representative and do not show Enviro Energy sites.</p>
       </section>
 
       <section className="section-y bg-mist">
@@ -130,23 +111,24 @@ export default function Home() {
             <h2 className="text-h2">Projects we have completed</h2>
             <ButtonLink href="/projects/" look="outline">All projects</ButtonLink>
           </div>
-          <ul className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {caseStudies.slice(0, 3).map((p, i) => (
-              <li key={p.slug} className={i === 2 ? "md:max-lg:hidden" : ""}>
-                <Link href={`/projects/${p.slug}/`} className="group block">
-                  <ProjectIllustration scene={p.scene} />
-                  <h3 className="mt-5 text-h3 group-hover:underline">{p.size} in {p.place}</h3>
-                  <p className="mt-1 text-ink-muted">{p.title}. {p.equipment}.{p.completed && ` Completed ${p.completed}.`}</p>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <h3 className="mt-16 text-h3">Larger plants by Enviro Energy</h3>
-          <ul className="mt-5 grid border-t border-line-input md:grid-cols-5 md:gap-4">
+          <ul className="grid border-t-2 border-forest md:grid-cols-5 md:gap-4">
             {largePlants.map((p) => (
               <li key={p.place} className="flex items-baseline justify-between gap-4 border-b border-line py-4 md:block md:border-b-0 md:py-6">
                 <strong className="whitespace-nowrap font-head text-h2 font-semibold tracking-[-0.03em] text-forest md:max-lg:text-h3">{p.size}</strong>
                 <span className="text-right md:mt-1 md:block md:text-left">{p.place}<span className="block text-small text-ink-muted">{p.type}</span></span>
+              </li>
+            ))}
+          </ul>
+          <h3 className="mt-10 text-h3">Recent projects in detail</h3>
+          <ul className="mt-5 overflow-hidden rounded-[20px] border border-line bg-white">
+            {caseStudies.map((p) => (
+              <li key={p.slug} className="border-b border-line last:border-b-0">
+                <Link href={`/projects/${p.slug}/`} className="group grid gap-x-6 gap-y-1 px-5 py-5 transition-colors duration-150 hover:bg-mist md:grid-cols-[110px_1.2fr_1.3fr_auto] md:items-center md:px-8">
+                  <strong className="font-head text-h3 font-semibold text-forest">{p.size}</strong>
+                  <span><span className="block font-semibold group-hover:underline">{p.place}</span><span className="block text-small text-ink-muted">{p.title}{p.completed && `, ${p.completed}`}</span></span>
+                  <span className="text-small text-ink-muted"><span className="block">Panels: {p.panels}</span><span className="block">Inverter: {p.inverter}</span></span>
+                  <Icon name="arrow" className="text-forest max-md:hidden" />
+                </Link>
               </li>
             ))}
           </ul>
