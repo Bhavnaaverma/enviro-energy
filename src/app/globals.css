@@ -48,6 +48,7 @@
   p { text-wrap: pretty; }
   :focus-visible { outline: 3px solid var(--color-forest); outline-offset: 3px; }
   .on-dark :focus-visible { outline-color: var(--color-lime); }
+  .on-dark .on-light :focus-visible { outline-color: var(--color-forest); }
   .font-semibold:not(.font-head), strong:not(.font-head) { font-family: var(--font-rupee), var(--font-mukta-bold), system-ui, sans-serif; }
   button, summary, input[type="range"] { cursor: pointer; }
 }
@@ -65,6 +66,11 @@
   padding-block: 64px;
   @variant md { padding-block: 96px; }
   @variant xl { padding-block: 136px; }
+}
+
+/* Phones: keep the chosen part of the hero drawing centred. */
+.hero-scene {
+  @variant max-md { margin-left: 50%; transform: translateX(var(--shift)); transition: transform 350ms ease-out; }
 }
 
 /* Hero energy line: draws once, then stays. */

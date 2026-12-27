@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ButtonLink, WhatsAppButton } from "@/components/Button";
 import { Faq } from "@/components/Faq";
-import { HeroDrawing } from "@/components/HeroDrawing";
+import { Hero } from "@/components/Hero";
 import { Icon, type IconName } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { ProjectIllustration } from "@/components/ProjectIllustration";
@@ -86,20 +86,21 @@ export default function Home() {
       <JsonLd data={organization} />
 
       <section className="on-dark overflow-hidden bg-forest text-white">
-        <div className="shell pt-14 text-center md:pt-24">
-          <h1 className="mx-auto text-display">
-            Clean Energy. <span className="mt-2 inline-block whitespace-nowrap rounded-full border-2 border-lime px-[0.4em] pb-[0.1em] md:mt-0">Better Future.</span>
-          </h1>
-          <p className="mx-auto mt-7 max-w-[54ch] text-lead text-mint">
-            Rooftop solar for homes and factories, solar panels for dealers, and EV charging sites. From Delhi, across North India.
-          </p>
-          <div className="mt-9 flex flex-col justify-center gap-3 md:flex-row">
-            <WhatsAppButton look="accent" message="Hi, I'm interested in solar. Please guide me." page={PAGE}>WhatsApp us</WhatsAppButton>
-            <ButtonLink href="/projects/" look="outlineDark">See our projects</ButtonLink>
+        <Hero page={PAGE}>
+          <div>
+            <h1 className="text-display xl:text-[4.5rem]">
+              <span className="block">Clean Energy.</span>
+              <span className="mt-2 -ml-1 inline-block whitespace-nowrap rounded-full border-2 border-lime px-[0.4em] pb-[0.1em]">Better Future.</span>
+            </h1>
+            <p className="mt-5 max-w-[46ch] text-lead text-mint md:mt-7">
+              Rooftop solar for homes and factories, solar panels for dealers, and EV charging sites. From Delhi, across North India.
+            </p>
+            <Link href="/projects/" className="mt-5 inline-flex min-h-11 max-md:hidden items-center gap-2 font-semibold underline decoration-lime decoration-2 underline-offset-[6px] hover:text-lime">
+              See our completed projects <Icon name="arrow" />
+            </Link>
           </div>
-        </div>
-        <div className="mx-auto mt-10 max-w-[1440px] md:mt-6 md:px-6"><HeroDrawing /></div>
-        <ul className="shell grid gap-6 py-10 md:grid-cols-3 md:gap-8 md:py-14">
+        </Hero>
+        <ul className="shell grid gap-6 py-9 md:grid-cols-3 md:gap-8">
           {proof.map((p) => (
             <li key={p.title} className="flex items-start gap-4">
               <Icon name={p.icon} size={30} className="mt-0.5 text-lime" />
