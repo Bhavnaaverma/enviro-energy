@@ -38,6 +38,6 @@ Brand tagline: Clean Energy. Better Future.
 Prefer simple, maintainable solutions. Every change should contribute to visual quality, conversion, performance or search discoverability.
 
 ## Git & GitHub
-- Repository: https://github.com/Bhavnaaverma/enviro-energy (private).
+- Repository: https://github.com/Bhavnaaverma/enviro-energy (public). Never commit private business notes; keep them in `internal/`, which Git ignores.
 - Use only the `Bhavnaaverma` GitHub account for all commits and pushes. Never use any other account saved on this computer; if `Bhavnaaverma` sign-in fails, stop and ask.
 - Keep the repo-local git identity (`Bhavnaaverma`, GitHub no-reply email) and the remote URL `https://Bhavnaaverma@github.com/Bhavnaaverma/enviro-energy.git`.
