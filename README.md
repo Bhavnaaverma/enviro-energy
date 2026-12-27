@@ -42,6 +42,7 @@ Open http://localhost:3000. For the full guide, see [SETUP.md](SETUP.md).
 |---|---|
 | Phone, email, address, states | `src/content/company.ts` |
 | Projects | `src/content/projects.ts` |
+| Hero choices and their WhatsApp messages | `src/content/needs.ts` |
 | Homepage steps and FAQs | `src/content/home.ts` |
 | Menu and footer links | `src/content/routes.ts` |
 | Calculator rates | `src/lib/calculator.ts` |

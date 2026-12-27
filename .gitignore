@@ -12,3 +12,6 @@ __pycache__/
 *.pyc
 *.tsbuildinfo
 next-env.d.ts
+
+# Written automatically by next dev
+AGENTS.md
