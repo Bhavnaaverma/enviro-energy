@@ -24,6 +24,28 @@ const wordmark = await sharp(
   .toBuffer();
 const wordmarkTrimmed = await sharp(wordmark).trim({ background: "#fff", threshold: 10 }).toBuffer();
 
+// Favicon: transparent outside the logo, white only inside its circle.
+async function favicon(size) {
+  const { data, info } = await sharp("brand/logo-icon.jpg").removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: w, height: h } = info;
+  const rgba = Buffer.alloc(w * h * 4);
+  for (let i = 0, o = 0; i < data.length; i += 3, o += 4) {
+    const depth = 255 - Math.min(data[i], data[i + 1], data[i + 2]);
+    const alpha = depth < 14 ? 0 : Math.min(1, depth / 100); // soft edges, no white fringe
+    for (let c = 0; c < 3; c++) rgba[o + c] = alpha ? Math.max(0, Math.min(255, (data[i + c] - 255 * (1 - alpha)) / alpha)) : 255;
+    rgba[o + 3] = alpha * 255;
+  }
+  const art = await sharp(rgba, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer();
+  // The disc edge sits underneath the green and blue ring.
+  const disc = Buffer.from(`<svg width="${w}" height="${h}"><circle cx="600" cy="625" r="452" fill="#fff"/></svg>`);
+  const merged = await sharp({ create: { width: w, height: h, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } })
+    .composite([{ input: disc }, { input: art }])
+    .png()
+    .toBuffer();
+  const trimmed = await sharp(merged).trim({ background: { r: 0, g: 0, b: 0, alpha: 0 }, threshold: 1 }).toBuffer();
+  return sharp(trimmed).resize(size, size, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } }).png();
+}
+
 const square = (size, pad) =>
   sharp(icon).resize(size - pad * 2, size - pad * 2, { fit: "contain", background: "#fff" }).extend({
     top: pad, bottom: pad, left: pad, right: pad, background: "#fff",
@@ -33,7 +55,7 @@ const out = await Promise.all([
   sharp(icon).resize({ height: 128 }).webp({ quality: 88 }).toFile("public/brand/icon.webp"),
   sharp(wordmarkTrimmed).resize({ height: 96 }).webp({ quality: 90 }).toFile("public/brand/wordmark.webp"),
   square(512, 24).png({ palette: true }).toFile("public/brand/logo-512.png"),
-  square(96, 2).png().toFile("src/app/icon.png"),
+  (await favicon(192)).toFile("src/app/icon.png"),
   square(180, 14).png().toFile("src/app/apple-icon.png"),
   sharp({ create: { width: 1200, height: 630, channels: 3, background: "#fff" } })
     .composite([
