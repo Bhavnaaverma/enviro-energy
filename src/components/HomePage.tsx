@@ -146,23 +146,13 @@ export function HomePage({ lang }: { lang: Lang }) {
           </div>
           <WhatsAppButton message={t.journey.message} page={`${PAGE} steps`}>{ui[lang].whatsapp}</WhatsAppButton>
         </div>
-        <Timeline steps={t.steps} resultLabel={t.journey.youGet} />
+        <Timeline steps={t.steps} />
       </section>
 
       <section className="section-y bg-mist">
         <div className="shell grid gap-10 lg:grid-cols-[4fr_7fr] lg:gap-20">
           <h2 className="text-h2">{t.faqTitle}</h2>
           <Faq items={t.faqs} />
-        </div>
-      </section>
-
-      <section className="on-dark section-y bg-forest text-white">
-        <div className="shell flex flex-col items-start justify-between gap-9 lg:flex-row lg:items-center">
-          <div>
-            <h2 className="max-w-[20ch] text-h2">{t.closing.title}</h2>
-            <p className="mt-4 text-lead text-mint">{t.closing.text}</p>
-          </div>
-          <WhatsAppButton look="accent" message={t.closing.message} page={`${PAGE} closing section`}>{ui[lang].whatsapp}</WhatsAppButton>
         </div>
       </section>
     </div>

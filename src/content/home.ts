@@ -11,11 +11,10 @@ type HomeText = {
   services: { title: string; lead: string; more: string; solar: Titled; panels: Titled; ev: Titled; note: string };
   brands: BrandText;
   projects: { title: string; all: string; recent: string; panels: string; inverter: string; partner: (total: string, name: string) => string };
-  journey: { title: string; lead: string; youGet: string; message: string };
-  steps: (Titled & { icon: IconName; result: string })[];
+  journey: { title: string; lead: string; message: string };
+  steps: (Titled & { icon: IconName })[];
   faqTitle: string;
   faqs: { q: string; a: string }[];
-  closing: { title: string; text: string; message: string };
   /** Translations of the place names, titles and dates in projects.ts. */
   terms: Record<string, string>;
 };
@@ -61,15 +60,14 @@ const en: HomeText = {
   journey: {
     title: "From first message to switch-on",
     lead: "Five clear steps. One WhatsApp message starts the first.",
-    youGet: "You get",
     message: "Hi, I'd like to start with solar. I'll share my city and electricity bill here.",
   },
   steps: [
-    { icon: "whatsapp", title: "Message us", text: "Send your city and a recent electricity bill on WhatsApp.", result: "A reply as soon as possible" },
-    { icon: "clipboard", title: "Site survey", text: "We check your roof, shading, load and past bills.", result: "The right system size" },
-    { icon: "quote", title: "Design and quote", text: "We set out the panel and inverter brands, cost, subsidy and expected savings.", result: "A clear proposal" },
-    { icon: "wrench", title: "Installation", text: "Our team installs, wires and tests the plant to safety standards.", result: "A tested solar plant" },
-    { icon: "power", title: "Switch-on", text: "We follow up until your net meter is live, then stay on for cleaning, checks and repairs.", result: "Solar power and ongoing care" },
+    { icon: "whatsapp", title: "Message us", text: "Send your city and electricity bill." },
+    { icon: "clipboard", title: "Site survey", text: "We check your roof, shading and load." },
+    { icon: "quote", title: "Design and quote", text: "Brands, cost, subsidy and savings in one proposal." },
+    { icon: "wrench", title: "Installation", text: "Our team installs, wires and tests it." },
+    { icon: "power", title: "Switch-on", text: "Your net meter goes live, and we stay on for care." },
   ],
   faqTitle: "Questions people ask us",
   faqs: [
@@ -94,11 +92,6 @@ const en: HomeText = {
       a: "Send your firm name, city, and the brands and quantity you need on WhatsApp. We are an Authorised Seller for Avaada and also supply other panel and inverter brands. Please confirm current stock before ordering.",
     },
   ],
-  closing: {
-    title: "Send us your electricity bill. We'll suggest the right system.",
-    text: `Message ${company.whatsapp} on WhatsApp and we'll reply as soon as possible.`,
-    message: "Hi, I'd like a solar quote. I'll share my electricity bill here.",
-  },
   terms: {},
 };
 
@@ -143,15 +136,14 @@ const hi: HomeText = {
   journey: {
     title: "पहले मैसेज से सोलर चालू होने तक",
     lead: "पांच आसान चरण। पहला चरण एक WhatsApp मैसेज से शुरू होता है।",
-    youGet: "आपको मिलेगा",
     message: "नमस्ते, मुझे सोलर लगवाना है। मैं अपना शहर और बिजली बिल यहां भेज रहा/रही हूं।",
   },
   steps: [
-    { icon: "whatsapp", title: "मैसेज करें", text: "WhatsApp पर अपना शहर और हाल का बिजली बिल भेजें।", result: "जल्द से जल्द जवाब" },
-    { icon: "clipboard", title: "साइट सर्वे", text: "हम आपकी छत, छाया, लोड और पुराने बिल देखते हैं।", result: "सही साइज़ का सिस्टम" },
-    { icon: "quote", title: "डिज़ाइन और कोटेशन", text: "हम पैनल और इन्वर्टर के ब्रांड, लागत, सब्सिडी और अनुमानित बचत बताते हैं।", result: "साफ़ प्रस्ताव" },
-    { icon: "wrench", title: "इंस्टॉलेशन", text: "हमारी टीम सुरक्षा मानकों के अनुसार प्लांट लगाती है, वायरिंग करती है और जांचती है।", result: "जांचा हुआ सोलर प्लांट" },
-    { icon: "power", title: "सोलर चालू", text: "नेट मीटर चालू होने तक हम फॉलो-अप करते हैं, और उसके बाद सफाई, जांच और मरम्मत में साथ रहते हैं।", result: "सोलर बिजली और आगे भी देखभाल" },
+    { icon: "whatsapp", title: "मैसेज करें", text: "अपना शहर और बिजली बिल भेजें।" },
+    { icon: "clipboard", title: "साइट सर्वे", text: "हम छत, छाया और लोड देखते हैं।" },
+    { icon: "quote", title: "डिज़ाइन और कोटेशन", text: "ब्रांड, लागत, सब्सिडी और बचत, एक ही प्रस्ताव में।" },
+    { icon: "wrench", title: "इंस्टॉलेशन", text: "हमारी टीम लगाती है, वायरिंग करती है और जांचती है।" },
+    { icon: "power", title: "सोलर चालू", text: "नेट मीटर चालू होता है, और देखभाल में हम साथ रहते हैं।" },
   ],
   faqTitle: "लोग हमसे ये सवाल पूछते हैं",
   faqs: [
@@ -161,11 +153,6 @@ const hi: HomeText = {
     { q: "क्या आप नेट मीटरिंग का काम भी करते हैं?", a: "हां। हम कागज़ात तैयार करते हैं और नेट मीटर लगने तक आपकी बिजली वितरण कंपनी के साथ फॉलो-अप करते हैं।" },
     { q: "मैं डीलर या इंस्टॉलर हूं। पैनल के दाम और स्टॉक कैसे पता करूं?", a: "अपनी फर्म का नाम, शहर, और ज़रूरी ब्रांड व मात्रा WhatsApp पर भेजें। हम Avaada के अधिकृत विक्रेता हैं और दूसरे ब्रांड के पैनल व इन्वर्टर भी सप्लाई करते हैं। ऑर्डर करने से पहले मौजूदा स्टॉक की पुष्टि ज़रूर करें।" },
   ],
-  closing: {
-    title: "अपना बिजली बिल भेजें। हम सही सिस्टम बताएंगे।",
-    text: `${company.whatsapp} पर WhatsApp करें, हम जल्द से जल्द जवाब देंगे।`,
-    message: "नमस्ते, मुझे सोलर का कोटेशन चाहिए। मैं अपना बिजली बिल यहां भेज रहा/रही हूं।",
-  },
   terms: {
     "Our first commercial plant": "हमारा पहला कमर्शियल प्लांट", "School solar plant": "स्कूल सोलर प्लांट", "Rooftop plant": "रूफटॉप प्लांट",
     "Solar plant": "सोलर प्लांट", "Industrial": "औद्योगिक", "Commercial rooftop": "कमर्शियल रूफटॉप",
