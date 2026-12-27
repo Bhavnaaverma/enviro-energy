@@ -9,8 +9,8 @@ type HomeText = {
   proof: (Titled & { icon: IconName })[];
   services: { title: string; lead: string; more: string; solar: Titled; panels: Titled; ev: Titled; note: string };
   projects: { title: string; all: string; recent: string; panels: string; inverter: string; partner: (total: string, name: string) => string };
-  stepsTitle: string;
-  steps: Titled[];
+  journey: { title: string; lead: string; youGet: string; message: string };
+  steps: (Titled & { icon: IconName; result: string })[];
   faqTitle: string;
   faqs: { q: string; a: string }[];
   closing: { title: string; text: string; message: string };
@@ -51,14 +51,19 @@ const en: HomeText = {
     inverter: "Inverter",
     partner: (total, name) => `A further ${total} across seven projects was executed by our partner, ${name}.`,
   },
-  stepsTitle: "From first message to switch-on",
+  journey: {
+    title: "From first message to switch-on",
+    lead: "Five clear steps. One WhatsApp message starts the first.",
+    youGet: "You get",
+    message: "Hi, I'd like to start with solar. I'll share my city and electricity bill here.",
+  },
   steps: [
-    { title: "Message us", text: "Send your city and a recent electricity bill on WhatsApp. We reply as soon as possible." },
-    { title: "Site survey", text: "We check your roof, shading, load and past bills to size the right system." },
-    { title: "Design and quote", text: "You get a clear proposal with panel and inverter brands, cost, subsidy and expected savings." },
-    { title: "Installation", text: "Our team installs, wires and tests the plant to safety standards." },
-    { title: "Switch-on", text: "We follow up until your net meter is live, then stay on for cleaning, checks and repairs." },
-],
+    { icon: "whatsapp", title: "Message us", text: "Send your city and a recent electricity bill on WhatsApp.", result: "A reply as soon as possible" },
+    { icon: "clipboard", title: "Site survey", text: "We check your roof, shading, load and past bills.", result: "The right system size" },
+    { icon: "quote", title: "Design and quote", text: "We set out the panel and inverter brands, cost, subsidy and expected savings.", result: "A clear proposal" },
+    { icon: "wrench", title: "Installation", text: "Our team installs, wires and tests the plant to safety standards.", result: "A tested solar plant" },
+    { icon: "power", title: "Switch-on", text: "We follow up until your net meter is live, then stay on for cleaning, checks and repairs.", result: "Solar power and ongoing care" },
+  ],
   faqTitle: "Questions people ask us",
   faqs: [
     {
@@ -81,7 +86,7 @@ const en: HomeText = {
       q: "I'm a dealer or installer. How do I get panel prices and stock?",
       a: "Send your firm name, city, and the brands and quantity you need on WhatsApp. We are an Authorised Seller for Avaada and also supply other panel and inverter brands. Please confirm current stock before ordering.",
     },
-],
+  ],
   closing: {
     title: "Send us your electricity bill. We'll suggest the right system.",
     text: `Message ${company.whatsapp} on WhatsApp and we'll reply as soon as possible.`,
@@ -123,13 +128,18 @@ const hi: HomeText = {
     inverter: "इन्वर्टर",
     partner: (total, name) => `इसके अलावा सात प्रोजेक्ट में ${total} का काम हमारे पार्टनर ${name} ने किया है।`,
   },
-  stepsTitle: "पहले मैसेज से सोलर चालू होने तक",
+  journey: {
+    title: "पहले मैसेज से सोलर चालू होने तक",
+    lead: "पांच आसान चरण। पहला चरण एक WhatsApp मैसेज से शुरू होता है।",
+    youGet: "आपको मिलेगा",
+    message: "नमस्ते, मुझे सोलर लगवाना है। मैं अपना शहर और बिजली बिल यहां भेज रहा/रही हूं।",
+  },
   steps: [
-    { title: "मैसेज करें", text: "WhatsApp पर अपना शहर और हाल का बिजली बिल भेजें। हम जल्द से जल्द जवाब देते हैं।" },
-    { title: "साइट सर्वे", text: "सही सिस्टम चुनने के लिए हम आपकी छत, छाया, लोड और पुराने बिल देखते हैं।" },
-    { title: "डिज़ाइन और कोटेशन", text: "आपको साफ़ प्रस्ताव मिलता है, जिसमें पैनल और इन्वर्टर के ब्रांड, लागत, सब्सिडी और अनुमानित बचत होती है।" },
-    { title: "इंस्टॉलेशन", text: "हमारी टीम सुरक्षा मानकों के अनुसार प्लांट लगाती है, वायरिंग करती है और जांचती है।" },
-    { title: "सोलर चालू", text: "नेट मीटर चालू होने तक हम फॉलो-अप करते हैं, और उसके बाद सफाई, जांच और मरम्मत में साथ रहते हैं।" },
+    { icon: "whatsapp", title: "मैसेज करें", text: "WhatsApp पर अपना शहर और हाल का बिजली बिल भेजें।", result: "जल्द से जल्द जवाब" },
+    { icon: "clipboard", title: "साइट सर्वे", text: "हम आपकी छत, छाया, लोड और पुराने बिल देखते हैं।", result: "सही साइज़ का सिस्टम" },
+    { icon: "quote", title: "डिज़ाइन और कोटेशन", text: "हम पैनल और इन्वर्टर के ब्रांड, लागत, सब्सिडी और अनुमानित बचत बताते हैं।", result: "साफ़ प्रस्ताव" },
+    { icon: "wrench", title: "इंस्टॉलेशन", text: "हमारी टीम सुरक्षा मानकों के अनुसार प्लांट लगाती है, वायरिंग करती है और जांचती है।", result: "जांचा हुआ सोलर प्लांट" },
+    { icon: "power", title: "सोलर चालू", text: "नेट मीटर चालू होने तक हम फॉलो-अप करते हैं, और उसके बाद सफाई, जांच और मरम्मत में साथ रहते हैं।", result: "सोलर बिजली और आगे भी देखभाल" },
   ],
   faqTitle: "लोग हमसे ये सवाल पूछते हैं",
   faqs: [

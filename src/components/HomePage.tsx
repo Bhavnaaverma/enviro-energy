@@ -6,6 +6,7 @@ import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { Photo, type PhotoName } from "@/components/Photo";
 import { SolarCalculator } from "@/components/SolarCalculator";
+import { Timeline } from "@/components/Timeline";
 import { company } from "@/content/company";
 import { home } from "@/content/home";
 import { htmlLang, type Lang } from "@/content/lang";
@@ -135,16 +136,14 @@ export function HomePage({ lang }: { lang: Lang }) {
       </section>
 
       <section className="shell section-y">
-        <h2 className="max-w-[16ch] text-h2">{t.stepsTitle}</h2>
-        <ol className="mt-12 grid gap-0 lg:grid-cols-5 lg:gap-6">
-          {t.steps.map((s, i) => (
-            <li key={s.title} className="relative border-l-2 border-lime pb-9 pl-9 last:pb-0 lg:border-l-0 lg:border-t-2 lg:pb-0 lg:pl-0 lg:pt-9">
-              <span aria-hidden="true" className={`absolute -left-[18px] top-0 flex size-[34px] items-center justify-center rounded-full font-head text-small font-semibold lg:-top-[18px] lg:left-0 ${i === t.steps.length - 1 ? "bg-amber text-ink" : "bg-forest text-white"}`}>{i + 1}</span>
-              <h3 className="text-h3">{s.title}</h3>
-              <p className="mt-2 text-ink-muted">{s.text}</p>
-            </li>
-          ))}
-        </ol>
+        <div className="mb-10 flex flex-wrap items-end justify-between gap-6 lg:mb-14">
+          <div>
+            <h2 className="text-h2">{t.journey.title}</h2>
+            <p className="mt-3 text-lead text-ink-muted">{t.journey.lead}</p>
+          </div>
+          <WhatsAppButton message={t.journey.message} page={`${PAGE} steps`}>{ui[lang].whatsapp}</WhatsAppButton>
+        </div>
+        <Timeline steps={t.steps} resultLabel={t.journey.youGet} />
       </section>
 
       <section className="section-y bg-mist">

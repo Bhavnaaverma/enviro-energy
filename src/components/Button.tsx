@@ -20,7 +20,7 @@ export function ButtonLink({ href, look = "primary", className = "", children }:
 export function WhatsAppButton({ message, page, look = "primary", className = "", children = "WhatsApp us" }: { message: string; page: string; look?: ButtonStyle; className?: string; children?: React.ReactNode }) {
   return (
     <a href={whatsappHref(`${message} (${page})`)} target="_blank" rel="noopener" className={`${base} ${styles[look]} ${className}`}>
-      <Icon name="whatsapp" />
+      <Icon name="whatsapp" size={22} />
       {children}
     </a>
   );

@@ -29,9 +29,10 @@ export function SolarCalculator({ lang, page }: { lang: Lang; page: string }) {
         <h2 className="text-h2 text-white">{t.title}</h2>
         <fieldset>
           <legend className="sr-only">{t.customerType}</legend>
-          <div className="inline-flex rounded-full border border-white/40 p-1">
+          <div className="toggle max-w-full bg-white/16">
+            <span aria-hidden="true" className="toggle-thumb" data-side={type === "home" ? "left" : "right"} />
             {(["home", "business"] as const).map((c) => (
-              <label key={c} className="flex min-h-11 cursor-pointer items-center rounded-full px-5 text-white has-checked:bg-white has-checked:font-semibold has-checked:text-forest has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-lime">
+              <label key={c} className="toggle-option cursor-pointer px-5 text-white has-checked:text-forest has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-lime">
                 <input type="radio" name="customer" className="sr-only" checked={type === c} onChange={() => { setType(c); setBill(billRange[c].start); }} />
                 {t[c]}
               </label>
