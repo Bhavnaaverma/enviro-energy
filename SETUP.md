@@ -44,7 +44,7 @@ Open http://localhost:3000. The page updates when you save a file. Press `Ctrl +
 | `npm run dev` | Runs the site on your computer |
 | `npm run build` | Makes the final website files in the `out` folder |
 | `npm run typecheck` | Checks the code for type errors |
-| `npm run images` | Remakes the web logos and photos from `brand` and `photos` |
+| `npm run images` | Remakes the web logos and photos from `brand`, `photos` and `scene` |
 
 To view the final build, run `npm run build`, then `npx serve out`, and open the address it shows.
 
@@ -67,6 +67,7 @@ Never upload `.env.local` or any password to GitHub. Git already ignores this fi
 brand/            Original logo files
 docs/             Website plan
 photos/           Original photos (AI-generated for now)
+scene/            Original 3D objects used in the hero
 public/           Images used by the website
 scripts/          Helper scripts for images and the build
 src/app/          Pages, fonts and styles

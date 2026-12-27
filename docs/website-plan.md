@@ -98,7 +98,7 @@ Lexend Deca for headings, Mukta for body. Both self-hosted.
 
 **Imagery:** photorealistic, no cartoon drawings. AI-generated photos are labelled as representative and never shown as Enviro Energy projects.
 
-**Animation kept:** a short fade between hero photos. **Removed:** section scroll reveals, count-up numbers and moving backgrounds.
+**Animation kept:** a short light change on the hero objects. **Removed:** section scroll reveals, count-up numbers and moving backgrounds.
 
 ## 4. Component plan
 
