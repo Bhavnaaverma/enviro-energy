@@ -147,6 +147,23 @@
 @keyframes line-down { from { transform: scaleY(0); } }
 @keyframes line-across { from { transform: scaleX(0); } }
 
+/* Brand marquee */
+.marquee-view { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 80s linear infinite; }
+.marquee-set { --space: 56px; display: flex; flex-shrink: 0; align-items: center; gap: var(--space); padding-right: var(--space); @variant md { --space: 104px; } }
+.marquee-view:hover .marquee-track, .marquee:has(.marquee-pause input:checked) .marquee-track { animation-play-state: paused; }
+.marquee-pause { position: relative; display: flex; flex-shrink: 0; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1px solid var(--color-line-input); border-radius: 999px; color: var(--color-forest); cursor: pointer; transition: background-color 200ms; }
+.marquee-pause:hover { background: var(--color-mist); }
+.marquee-pause:has(:focus-visible) { outline: 3px solid var(--color-forest); outline-offset: 3px; }
+.marquee-pause:has(:checked) .when-moving, .marquee-pause:not(:has(:checked)) .when-paused { display: none; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-pause, .marquee-set[aria-hidden] { display: none; }
+  .marquee-view { mask-image: none; }
+  .marquee-track { width: auto; justify-content: center; }
+  .marquee-set { flex-shrink: 1; flex-wrap: wrap; justify-content: center; gap: 32px 56px; padding-inline: 20px; }
+}
+
 /* Hindi: its own letters, no tightened spacing (it breaks the top line), and more line height for vowel signs. */
 [lang="hi-IN"] {
   --font-head: var(--font-rupee), var(--font-lexend), var(--font-hindi-bold), system-ui, sans-serif;

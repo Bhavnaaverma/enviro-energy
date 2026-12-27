@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandMarquee } from "@/components/BrandMarquee";
 import { ButtonLink, WhatsAppButton } from "@/components/Button";
 import { Faq } from "@/components/Faq";
 import { Hero } from "@/components/Hero";
@@ -97,6 +98,8 @@ export function HomePage({ lang }: { lang: Lang }) {
         </div>
         <p className="mt-5 text-small text-ink-muted">{t.services.note}</p>
       </section>
+
+      <BrandMarquee t={t.brands} />
 
       <section className="section-y bg-mist">
         <div className="shell">

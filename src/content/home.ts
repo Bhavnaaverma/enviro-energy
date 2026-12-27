@@ -1,4 +1,5 @@
 import type { IconName } from "@/components/Icon";
+import type { BrandText } from "@/components/BrandMarquee";
 import { company } from "./company";
 import type { Lang } from "./lang";
 
@@ -8,6 +9,7 @@ type HomeText = {
   hero: { line1: string; line2: string; lead: string; projects: string };
   proof: (Titled & { icon: IconName })[];
   services: { title: string; lead: string; more: string; solar: Titled; panels: Titled; ev: Titled; note: string };
+  brands: BrandText;
   projects: { title: string; all: string; recent: string; panels: string; inverter: string; partner: (total: string, name: string) => string };
   journey: { title: string; lead: string; youGet: string; message: string };
   steps: (Titled & { icon: IconName; result: string })[];
@@ -42,6 +44,11 @@ const en: HomeText = {
     panels: { title: "Panel and inverter supply", text: "Avaada 720 Wp panels as an Authorised Seller, plus other panel and inverter brands for dealers and installers." },
     ev: { title: "EV charging", text: "Sites in development. Host a charging station on your land and share the revenue." },
     note: "Images are representative and do not show Enviro Energy sites.",
+  },
+  brands: {
+    title: "Brands in our projects",
+    lead: "Panels and inverters we have installed. Looking for another brand? Ask us.",
+    pause: "Pause the moving brand list",
   },
   projects: {
     title: "Projects we have completed",
@@ -119,6 +126,11 @@ const hi: HomeText = {
     panels: { title: "पैनल और इन्वर्टर सप्लाई", text: "अधिकृत विक्रेता के रूप में Avaada 720 Wp पैनल, और डीलरों व इंस्टॉलरों के लिए दूसरे ब्रांड के पैनल और इन्वर्टर।" },
     ev: { title: "EV चार्जिंग", text: "साइटें अभी तैयार हो रही हैं। अपनी ज़मीन पर चार्जिंग स्टेशन लगवाएं और कमाई में हिस्सा पाएं।" },
     note: "तस्वीरें केवल उदाहरण के लिए हैं, ये Enviro Energy की साइटें नहीं हैं।",
+  },
+  brands: {
+    title: "हमारे प्रोजेक्ट में लगे ब्रांड",
+    lead: "ये पैनल और इन्वर्टर हम लगा चुके हैं। कोई और ब्रांड चाहिए? हमसे पूछें।",
+    pause: "चलती ब्रांड सूची रोकें",
   },
   projects: {
     title: "हमारे पूरे किए गए प्रोजेक्ट",
