@@ -44,7 +44,7 @@ Open http://localhost:3000. The page updates when you save a file. Press `Ctrl +
 | `npm run dev` | Runs the site on your computer |
 | `npm run build` | Makes the final website files in the `out` folder |
 | `npm run typecheck` | Checks the code for type errors |
-| `npm run images` | Remakes the web logo files from the `brand` folder |
+| `npm run images` | Remakes the web logos and photos from `brand` and `photos` |
 
 To view the final build, run `npm run build`, then `npx serve out`, and open the address it shows.
 
@@ -66,6 +66,7 @@ Never upload `.env.local` or any password to GitHub. Git already ignores this fi
 ```text
 brand/            Original logo files
 docs/             Website plan
+photos/           Original photos (AI-generated for now)
 public/           Images used by the website
 scripts/          Helper scripts for images and the build
 src/app/          Pages, fonts and styles
@@ -99,7 +100,7 @@ git push -u origin feature/your-change
 The site is **not ready to go live**. Before launch:
 
 1. Build the remaining pages and remove the temporary page in `src/app/[...slug]/`.
-2. Replace the project illustrations with real photos.
+2. Replace the AI-generated photos with real photos, and remove the "representative" labels.
 3. Confirm that the hosting supports PHP (for the form) and `.htaccess` (for old-link redirects).
 4. Get approval from Dinesh Sir or Kratin Gupta.
 5. Set `NEXT_PUBLIC_SITE_ENV=production` and run `npm run build`.

@@ -49,6 +49,7 @@ Open http://localhost:3000. For the full guide, see [SETUP.md](SETUP.md).
 | Colours and text sizes | `src/app/globals.css` |
 | Homepage layout and other homepage text | `src/app/page.tsx` |
 | Logo | `brand/`, then run `npm run images` |
+| Photos | Replace the file in `photos/` (same name), then run `npm run images` |
 
 ## Content rules
 

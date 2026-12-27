@@ -96,7 +96,9 @@ Lexend Deca for headings, Mukta for body. Both self-hosted.
 | Focus | 3px outline: `forest` on light, `lime` on dark |
 | Motion | 150ms for controls, 250ms for menus |
 
-**Animation kept:** the hero line drawing, once. **Removed:** section scroll reveals, count-up numbers and moving backgrounds. With reduced motion on, the hero drawing appears finished.
+**Imagery:** photorealistic, no cartoon drawings. AI-generated photos are labelled as representative and never shown as Enviro Energy projects.
+
+**Animation kept:** a short fade between hero photos. **Removed:** section scroll reveals, count-up numbers and moving backgrounds.
 
 ## 4. Component plan
 
@@ -167,7 +169,7 @@ Pages are server-rendered at build time. Only the components marked **JS** send 
 |---|---|
 | SVG logo (PNG version in use for now) | Launch |
 | Calculator assumptions: ₹8 per unit, 120 units per kW a month, ₹60,000 per kW | Homepage sign-off |
-| Full-resolution project photos (labelled illustrations in use for now) | Launch |
+| Full-resolution project photos (labelled AI-generated photos in use for now) | Launch |
 | Meaning of Hapur "completed in 5 days after commissioning" (left out until clear) | Case studies |
 | Avaada authorisation letter | Avaada page goes live |
 | Current stock list for other module brands | Solar panels page |
