@@ -6,7 +6,7 @@
     "node": ">=20.9"
   },
   "scripts": {
-    "images": "node scripts/images.mjs && node scripts/photos.mjs",
+    "images": "node scripts/images.mjs && node scripts/photos.mjs && node scripts/scene.mjs",
     "dev": "next dev",
     "build": "next build && node scripts/flatten-export.mjs",
     "typecheck": "tsc --noEmit"
