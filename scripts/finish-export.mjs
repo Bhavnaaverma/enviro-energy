@@ -23,3 +23,19 @@ function walk(dir) {
 }
 walk("out");
 if (moved) console.log(`Renamed ${moved} prefetch files`);
+
+// The shared layout marks every page as English. Correct that in the Hindi pages.
+let hindi = 0;
+function markHindi(dir) {
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) { markHindi(p); continue; }
+    if (!e.name.endsWith(".html")) continue;
+    const html = fs.readFileSync(p, "utf8");
+    if (!html.includes('<html lang="en-IN"')) throw new Error(`No language to correct in ${p}`);
+    fs.writeFileSync(p, html.replace('<html lang="en-IN"', '<html lang="hi-IN"'));
+    hindi++;
+  }
+}
+markHindi(path.join("out", "hi"));
+console.log(`Marked ${hindi} Hindi page${hindi === 1 ? "" : "s"}`);

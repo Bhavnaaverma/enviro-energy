@@ -8,7 +8,7 @@
   "scripts": {
     "images": "node scripts/images.mjs && node scripts/photos.mjs && node scripts/scene.mjs",
     "dev": "next dev",
-    "build": "next build && node scripts/flatten-export.mjs",
+    "build": "next build && node scripts/finish-export.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

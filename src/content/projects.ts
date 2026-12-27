@@ -27,4 +27,4 @@ export const largePlants = [
 ];
 
 // Executed by the partner, always credited separately.
-export const partnerWork = { name: "Kadian Infrastructure Pvt Ltd", total: "5.25 MW", count: "seven" };
+export const partnerWork = { name: "Kadian Infrastructure Pvt Ltd", total: "5.25 MW" };

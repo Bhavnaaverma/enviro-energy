@@ -29,3 +29,22 @@ export const rupee = localFont({
   adjustFontFallback: false,
   declarations: [{ prop: "unicode-range", value: "U+20B9" }],
 });
+
+// Hindi letters. Used only inside Hindi text, so English pages never download them.
+export const hindi = localFont({
+  src: "../../node_modules/@fontsource/mukta/files/mukta-devanagari-400-normal.woff2",
+  weight: "400",
+  variable: "--font-hindi",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0900-097F, U+200C-200D, U+25CC" }],
+});
+
+export const hindiBold = localFont({
+  src: "../../node_modules/@fontsource/mukta/files/mukta-devanagari-600-normal.woff2",
+  weight: "600",
+  variable: "--font-hindi-bold",
+  preload: false,
+  adjustFontFallback: false,
+  declarations: [{ prop: "unicode-range", value: "U+0900-097F, U+200C-200D, U+25CC" }],
+});

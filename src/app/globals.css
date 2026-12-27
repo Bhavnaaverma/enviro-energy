@@ -18,6 +18,7 @@
 
   --font-head: var(--font-rupee), var(--font-lexend), system-ui, sans-serif;
   --font-body: var(--font-rupee), var(--font-mukta), system-ui, sans-serif;
+  --font-strong: var(--font-rupee), var(--font-mukta-bold), system-ui, sans-serif;
 
   --text-display: clamp(2.25rem, 1.5rem + 3vw, 4rem);
   --text-display--line-height: 1.1;
@@ -49,7 +50,7 @@
   :focus-visible { outline: 3px solid var(--color-forest); outline-offset: 3px; }
   .on-dark :focus-visible { outline-color: var(--color-lime); }
   .on-dark .on-light :focus-visible { outline-color: var(--color-forest); }
-  .font-semibold:not(.font-head), strong:not(.font-head) { font-family: var(--font-rupee), var(--font-mukta-bold), system-ui, sans-serif; }
+  .font-semibold:not(.font-head), strong:not(.font-head) { font-family: var(--font-strong); }
   button, summary, input[type="range"] { cursor: pointer; }
 }
 
@@ -106,6 +107,24 @@
   .header-logo { transform: scale(.84); }
   #mobile-menu { margin-top: 20px; }
 }
+
+/* Language switch */
+.lang-switch { position: relative; display: flex; flex-shrink: 0; padding: 2px; border-width: 1px; border-radius: 999px; transition: border-color 300ms; }
+.lang-switch .lang-option { position: relative; display: flex; align-items: center; justify-content: center; width: 42px; height: 44px; border-radius: 999px; font: 600 15px/1 system-ui, sans-serif; transition: color 480ms cubic-bezier(.45, 0, .15, 1); }
+.lang-thumb { position: absolute; inset: 2px auto 2px 2px; width: 42px; border-radius: 999px; transition: transform 480ms cubic-bezier(.45, 0, .15, 1), background-color 300ms; }
+.lang-thumb[data-lang="hi"] { transform: translateX(42px); }
+
+/* Hindi: its own letters, no tightened spacing (it breaks the top line), and more line height for vowel signs. */
+[lang="hi-IN"] {
+  --font-head: var(--font-rupee), var(--font-lexend), var(--font-hindi-bold), system-ui, sans-serif;
+  --font-body: var(--font-rupee), var(--font-mukta), var(--font-hindi), system-ui, sans-serif;
+  --font-strong: var(--font-rupee), var(--font-mukta-bold), var(--font-hindi-bold), system-ui, sans-serif;
+  font-family: var(--font-body);
+}
+[lang="hi-IN"] :is(h1, h2, h3, legend) { letter-spacing: 0; line-height: 1.35; }
+
+/* Homepage sections below the first screen are laid out only when they come near it. */
+.home > section:nth-of-type(n+3) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 
 /* Hero stage: a soft-lit wall meeting a darker floor, so the objects look grounded. */
 .hero-stage {
