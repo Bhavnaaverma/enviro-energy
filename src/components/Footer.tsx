@@ -10,7 +10,7 @@ export function Footer() {
     <footer className="on-dark bg-forest-dark text-small text-mint">
       <div className="shell grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1.2fr]">
         <div className="space-y-5">
-          <span className="inline-block rounded-[20px] bg-white px-4 py-2.5"><Logo /></span>
+          <Logo light />
           <p className="font-head text-lead text-white">{company.tagline}</p>
           <p className="max-w-[30ch]">Registered PM Surya Ghar vendor in {company.states.slice(0, -1).join(", ")} and {company.states.at(-1)}.</p>
         </div>
