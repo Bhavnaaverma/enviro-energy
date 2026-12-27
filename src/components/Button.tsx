@@ -3,7 +3,7 @@ import { whatsappHref } from "@/content/company";
 import { Icon } from "./Icon";
 
 const base =
-  "inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full px-7 py-2 text-center font-semibold no-underline transition-colors duration-150";
+  "inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full px-7 py-2 text-center font-semibold no-underline transition-colors duration-300";
 const styles = {
   primary: "bg-forest text-white hover:bg-forest-dark",
   accent: "bg-lime text-ink hover:bg-white",

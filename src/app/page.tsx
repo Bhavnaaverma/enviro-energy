@@ -68,7 +68,7 @@ export default function Home() {
     <>
       <JsonLd data={organization} />
 
-      <section className="on-dark overflow-hidden bg-forest text-white">
+      <section className="on-dark -mt-(--header) overflow-hidden bg-forest pt-(--header) text-white">
         <Hero page={PAGE}>
           <div>
             <h1 className="text-display xl:text-[4.5rem]">

@@ -2,50 +2,41 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { mainNav } from "@/content/routes";
-import { Icon } from "./Icon";
 
-export function NavLinks({ stacked = false, onSelect }: { stacked?: boolean; onSelect?: () => void }) {
+/** Desktop links with one highlight that glides to the hovered or focused link. */
+export function NavLinks({ light }: { light: boolean }) {
   const path = usePathname();
-  const items = stacked ? [...mainNav, { href: "/contact/", label: "Contact" }] : mainNav;
-  return items.map(({ href, label }) => {
-    const current = path === href;
-    return (
-      <Link key={href} href={href} onClick={onSelect} aria-current={current ? "page" : undefined}
-        className={`flex items-center transition-colors duration-150 ${
-          stacked ? "min-h-14 border-b border-line font-head text-h3" : "min-h-11 rounded-full px-4 text-[1rem]"
-        } ${current ? "font-semibold text-forest" : "text-ink hover:text-leaf"}`}>
-        {label}
-      </Link>
-    );
-  });
-}
+  const [spot, setSpot] = useState<{ x: number; width: number } | null>(null);
+  const [shown, setShown] = useState(false);
 
-export function MobileMenu() {
-  const [open, setOpen] = useState(false);
-  const button = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "Escape") return;
-      setOpen(false);
-      button.current?.focus();
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  }, [open]);
+  const point = (e: React.SyntheticEvent<HTMLElement>) => {
+    const { offsetLeft, offsetWidth } = e.currentTarget;
+    setSpot({ x: offsetLeft, width: offsetWidth });
+    setShown(true);
+  };
 
   return (
-    <div className="lg:hidden">
-      <button ref={button} type="button" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}
-        className="flex size-12 items-center justify-center rounded-full border border-line-input text-forest">
-        <Icon name={open ? "close" : "menu"} size={22} />
-      </button>
-      <nav id="mobile-menu" aria-label="Main" hidden={!open} className="absolute inset-x-0 top-full border-b border-line bg-white px-5 pb-8 pt-2 md:px-8">
-        <NavLinks stacked onSelect={() => setOpen(false)} />
-      </nav>
+    <div className="relative flex items-center" onPointerLeave={() => setShown(false)} onBlur={() => setShown(false)}>
+      <span aria-hidden="true" className={`absolute inset-y-0 left-0 rounded-full transition-[transform,width,opacity,background-color] duration-300 ease-out ${light ? "bg-white/15" : "bg-mint"} ${shown ? "opacity-100" : "opacity-0"}`}
+        style={spot ? { width: spot.width, transform: `translateX(${spot.x}px)` } : undefined} />
+      {mainNav.map(({ href, label }) => (
+        <Link key={href} href={href} onPointerEnter={point} onFocus={point} aria-current={path === href ? "page" : undefined}
+          className={`relative flex min-h-11 items-center rounded-full px-4 text-[1rem] transition-colors duration-300 aria-[current]:font-semibold ${light ? "text-white" : "text-ink aria-[current]:text-forest"}`}>
+          {label}
+        </Link>
+      ))}
     </div>
   );
+}
+
+export function MobileLinks({ onSelect }: { onSelect: () => void }) {
+  const path = usePathname();
+  return [...mainNav, { href: "/contact/", label: "Contact" }].map(({ href, label }) => (
+    <Link key={href} href={href} onClick={onSelect} aria-current={path === href ? "page" : undefined}
+      className="flex min-h-14 items-center border-b border-line font-head text-h3 text-ink last:border-b-0 aria-[current]:font-semibold aria-[current]:text-forest">
+      {label}
+    </Link>
+  ));
 }

@@ -68,6 +68,45 @@
   @variant xl { padding-block: 136px; }
 }
 
+/* Header: part of the page at the top, a floating pill once scrolled. */
+:root { --header: 76px; }
+.site-header { animation: header-in 600ms cubic-bezier(.22, 1, .36, 1) backwards; pointer-events: none; }
+.site-header > * { pointer-events: auto; }
+@keyframes header-in { from { opacity: 0; transform: translateY(-16px); } }
+
+.header-bar {
+  --ease: 480ms cubic-bezier(.45, 0, .15, 1);
+  width: 100%;
+  max-width: 1376px;
+  height: var(--header);
+  padding-inline: 20px;
+  border-radius: 999px;
+  transition: width var(--ease), max-width var(--ease), height var(--ease), padding var(--ease), transform var(--ease);
+  @variant md { padding-inline: 32px; }
+  @variant lg { padding-inline: 48px; }
+}
+/* Only opacity changes on the surface, so the blur and shadow fade in smoothly. */
+.header-bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  border: 1px solid var(--color-line);
+  background: rgb(255 255 255 / .92);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: 0 16px 40px -16px rgb(8 61 32 / .38);
+  opacity: 0;
+  transition: opacity var(--ease);
+}
+.header-logo { transform-origin: left center; transition: transform 480ms cubic-bezier(.45, 0, .15, 1); }
+[data-pill="true"] {
+  .header-bar { width: calc(100% - 24px); max-width: 1080px; height: 66px; padding-inline: 14px 9px; transform: translateY(12px); }
+  .header-bar::before { opacity: 1; }
+  .header-logo { transform: scale(.84); }
+  #mobile-menu { margin-top: 20px; }
+}
+
 /* Hero stage: a soft-lit wall meeting a darker floor, so the objects look grounded. */
 .hero-stage {
   background:
