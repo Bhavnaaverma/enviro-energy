@@ -17,7 +17,7 @@ export const caseStudies: Project[] = [
   { slug: "pitampura-7kw", size: "7 kW", title: "Rooftop plant", place: "Pitampura, Delhi", panels: "Avaada", inverter: "Gronsol", completed: "November 2026" },
 ];
 
-// Executed by Enviro Energy, confirmed by the owner on 27 December 2026.
+// Executed by Enviro Energy.
 export const largePlants = [
   { size: "5 MW", type: "Solar plant", place: "Uttarakhand" },
   { size: "1.2 MW", type: "Industrial", place: "Punjab" },

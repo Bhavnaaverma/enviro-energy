@@ -13,15 +13,10 @@ Follow these steps to run the website on your computer.
 
 ## 2. Download the project
 
-The repository is private, so sign in to GitHub with an account that has access.
-
 ```bash
 git clone https://github.com/Bhavnaaverma/enviro-energy.git
 cd enviro-energy
-git checkout feature/foundation-homepage
 ```
-
-The website code is on this branch until it is merged into `main`.
 
 ## 3. Install the packages
 
@@ -65,7 +60,7 @@ Never upload `.env.local` or any password to GitHub. Git already ignores this fi
 
 ```text
 brand/            Original logo files
-docs/             Website plan
+docs/             Images for the README
 photos/           Original photos (AI-generated for now)
 scene/            Original 3D objects used in the hero
 public/           Images used by the website
@@ -77,7 +72,7 @@ src/lib/          Calculator logic
 out/              Final website files (made by the build, not saved in Git)
 ```
 
-## Save your work to GitHub
+## Save your work to GitHub (maintainers)
 
 Use only the **Bhavnaaverma** account for this project. Run this once after downloading:
 
@@ -103,7 +98,7 @@ The site is **not ready to go live**. Before launch:
 1. Build the remaining pages and remove the temporary page in `src/app/[...slug]/`.
 2. Replace the AI-generated photos with real photos, and remove the "representative" labels.
 3. Confirm that the hosting supports PHP (for the form) and `.htaccess` (for old-link redirects).
-4. Get approval from Dinesh Sir or Kratin Gupta.
+4. Get final approval from Enviro Energy.
 5. Set `NEXT_PUBLIC_SITE_ENV=production` and run `npm run build`.
 6. Back up the current website, then upload everything **inside** `out` to the hosting.
 
@@ -112,8 +107,7 @@ The site is **not ready to go live**. Before launch:
 | Problem | Fix |
 |---|---|
 | `node` or `npm` is not recognised | Install Node.js, then reopen the terminal |
-| The folder has no website code | Run `git checkout feature/foundation-homepage` |
 | Port 3000 is already in use | Run `npm run dev -- -p 3001` and open http://localhost:3001 |
 | Packages are missing or show errors | Delete `node_modules`, then run `npm install` |
-| GitHub says "Repository not found" or "Permission denied" | Sign in with an account that has access |
+| GitHub says "Repository not found" or "Permission denied" | Only project maintainers can push. Sign in with the right account |
 | A new setting has no effect | Stop the site and start it again, or build again |
