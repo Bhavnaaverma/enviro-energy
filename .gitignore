@@ -10,3 +10,5 @@ node_modules/
 out/
 __pycache__/
 *.pyc
+*.tsbuildinfo
+next-env.d.ts
