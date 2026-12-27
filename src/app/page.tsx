@@ -68,26 +68,31 @@ export default function Home() {
     <>
       <JsonLd data={organization} />
 
-      <section>
+      <section className="on-dark overflow-hidden bg-forest text-white">
         <Hero page={PAGE}>
-          <div className="max-w-[620px]">
-            <h1 className="text-display xl:text-[4.5rem]">Clean Energy. <span className="block">Better Future.</span></h1>
-            <p className="mt-4 text-lead md:mt-6">
+          <div>
+            <h1 className="text-display xl:text-[4.5rem]">
+              <span className="block">Clean Energy.</span>
+              <span className="mt-2 -ml-1 inline-block whitespace-nowrap rounded-full border-2 border-lime px-[0.4em] pb-[0.1em]">Better Future.</span>
+            </h1>
+            <p className="mt-5 max-w-[46ch] text-lead text-mint md:mt-7">
               Rooftop solar for homes and factories, solar panels for dealers, and EV charging sites. From Delhi, across North India.
             </p>
-            <Link href="/projects/" className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-2 underline-offset-[6px] hover:text-lime max-md:hidden">
+            <Link href="/projects/" className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-lime decoration-2 underline-offset-[6px] hover:text-lime max-md:hidden">
               See our completed projects <Icon name="arrow" />
             </Link>
           </div>
         </Hero>
-        <ul className="shell grid gap-5 pt-9 md:grid-cols-3 md:gap-8 md:pt-10">
-          {proof.map((p) => (
-            <li key={p.title} className="flex items-start gap-3.5">
-              <Icon name={p.icon} size={28} className="mt-0.5 text-leaf" />
-              <p><strong className="block font-head font-semibold">{p.title}</strong><span className="text-small text-ink-muted">{p.text}</span></p>
-            </li>
-          ))}
-        </ul>
+        <div className="bg-forest-dark">
+          <ul className="shell grid gap-6 py-8 md:grid-cols-3 md:gap-8">
+            {proof.map((p) => (
+              <li key={p.title} className="flex items-start gap-4">
+                <Icon name={p.icon} size={30} className="mt-0.5 text-lime" />
+                <p><strong className="block font-head font-semibold">{p.title}</strong><span className="text-small text-mint">{p.text}</span></p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section className="shell section-y">
