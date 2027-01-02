@@ -155,7 +155,7 @@ const hi: HomeText = {
   ],
   terms: {
     "Our first commercial plant": "हमारा पहला कमर्शियल प्लांट", "School solar plant": "स्कूल सोलर प्लांट", "Rooftop plant": "रूफटॉप प्लांट",
-    "Solar plant": "सोलर प्लांट", "Industrial": "औद्योगिक", "Commercial rooftop": "कमर्शियल रूफटॉप",
+    "Solar plant": "सोलर प्लांट", "commercial solar plant": "कमर्शियल सोलर प्लांट", "school solar plant": "स्कूल सोलर प्लांट", "rooftop solar plant": "रूफटॉप सोलर प्लांट", "Industrial": "औद्योगिक", "Commercial rooftop": "कमर्शियल रूफटॉप",
     "Hapur, Uttar Pradesh": "हापुड़, उत्तर प्रदेश", "Mahendragarh, Haryana": "महेंद्रगढ़, हरियाणा", "Hisar, Haryana": "हिसार, हरियाणा",
     "Rajdhani Enclave, Pitampura, Delhi": "राजधानी एन्क्लेव, पीतमपुरा, दिल्ली", "Pitampura, Delhi": "पीतमपुरा, दिल्ली",
     "Uttarakhand": "उत्तराखंड", "Punjab": "पंजाब", "Haryana": "हरियाणा", "Uttar Pradesh": "उत्तर प्रदेश", "Delhi NCR": "दिल्ली NCR",

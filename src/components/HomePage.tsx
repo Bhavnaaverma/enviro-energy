@@ -4,14 +4,15 @@ import { ButtonLink, WhatsAppButton } from "@/components/Button";
 import { Faq } from "@/components/Faq";
 import { Hero } from "@/components/Hero";
 import { Icon } from "@/components/Icon";
+import { CaseStudies, LargePlants } from "@/components/Projects";
 import { JsonLd } from "@/components/JsonLd";
 import { Photo, type PhotoName } from "@/components/Photo";
 import { SolarCalculator } from "@/components/SolarCalculator";
 import { Timeline } from "@/components/Timeline";
 import { company } from "@/content/company";
 import { home } from "@/content/home";
-import { htmlLang, type Lang } from "@/content/lang";
-import { caseStudies, largePlants, partnerWork } from "@/content/projects";
+import { htmlLang, localHref, type Lang } from "@/content/lang";
+import { partnerWork } from "@/content/projects";
 import { ui } from "@/content/ui";
 
 const organization = {
@@ -50,7 +51,6 @@ function ServiceCard({ href, photo, title, text, more, wide = false }: { href: s
 
 export function HomePage({ lang }: { lang: Lang }) {
   const t = home[lang];
-  const term = (s: string) => t.terms[s] ?? s;
   const PAGE = lang === "hi" ? "Hindi homepage" : "Homepage";
 
   return (
@@ -67,7 +67,7 @@ export function HomePage({ lang }: { lang: Lang }) {
             <p className="mt-5 max-w-[46ch] text-lead text-mint md:mt-7">
               {t.hero.lead}
             </p>
-            <Link href="/projects/" className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-lime decoration-2 underline-offset-[6px] hover:text-lime max-md:hidden">
+            <Link href={localHref("/projects/", lang)} className="mt-5 inline-flex min-h-11 items-center gap-2 font-semibold underline decoration-lime decoration-2 underline-offset-[6px] hover:text-lime max-md:hidden">
               {t.hero.projects} <Icon name="arrow" />
             </Link>
           </div>
@@ -105,29 +105,11 @@ export function HomePage({ lang }: { lang: Lang }) {
         <div className="shell">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
             <h2 className="text-h2">{t.projects.title}</h2>
-            <ButtonLink href="/projects/" look="outline">{t.projects.all}</ButtonLink>
+            <ButtonLink href={localHref("/projects/", lang)} look="outline">{t.projects.all}</ButtonLink>
           </div>
-          <ul className="grid border-t-2 border-forest md:grid-cols-5 md:gap-4">
-            {largePlants.map((p) => (
-              <li key={p.place} className="flex items-baseline justify-between gap-4 border-b border-line py-4 md:block md:border-b-0 md:py-6">
-                <strong className="whitespace-nowrap font-head text-h2 font-semibold tracking-[-0.03em] text-forest md:max-lg:text-h3">{p.size}</strong>
-                <span className="text-right md:mt-1 md:block md:text-left">{term(p.place)}<span className="block text-small text-ink-muted">{term(p.type)}</span></span>
-              </li>
-            ))}
-          </ul>
-          <h3 className="mt-10 text-h3">{t.projects.recent}</h3>
-          <ul className="mt-5 overflow-hidden rounded-[20px] border border-line bg-white">
-            {caseStudies.map((p) => (
-              <li key={p.slug} className="border-b border-line last:border-b-0">
-                <Link href={`/projects/${p.slug}/`} className="group grid gap-x-6 gap-y-1 px-5 py-5 transition-colors duration-150 hover:bg-mist md:grid-cols-[110px_1.2fr_1.3fr_auto] md:items-center md:px-8">
-                  <strong className="font-head text-h3 font-semibold text-forest">{p.size}</strong>
-                  <span><span className="block font-semibold group-hover:underline">{term(p.place)}</span><span className="block text-small text-ink-muted">{term(p.title)}{p.completed && `, ${term(p.completed)}`}</span></span>
-                  <span className="text-small text-ink-muted"><span className="block">{t.projects.panels}: {p.panels}</span><span className="block">{t.projects.inverter}: {p.inverter}</span></span>
-                  <Icon name="arrow" className="text-forest max-md:hidden" />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <LargePlants lang={lang} />
+          <h3 className="mt-10 mb-5 text-h3">{t.projects.recent}</h3>
+          <CaseStudies lang={lang} />
           <p className="mt-8 max-w-[70ch] text-ink-muted">
             {t.projects.partner(partnerWork.total, partnerWork.name)}
           </p>

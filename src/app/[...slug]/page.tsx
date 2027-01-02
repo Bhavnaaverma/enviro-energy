@@ -3,15 +3,13 @@
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/Button";
 import { footerNav, legalNav, mainNav } from "@/content/routes";
-import { caseStudies } from "@/content/projects";
 
 const pending = new Map(
   [
-    ...caseStudies.map((p) => ({ href: `/projects/${p.slug}/`, label: `${p.size} in ${p.place}` })),
     ...footerNav.flatMap((g) => g.links),
     ...legalNav,
     ...mainNav,
-  ].map((r) => [r.href, r.label]),
+  ].filter((r) => r.href !== "/projects/").map((r) => [r.href, r.label]),
 );
 
 type Props = { params: Promise<{ slug: string[] }> };

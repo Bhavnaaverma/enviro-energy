@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { htmlLang, langOf, switchTo, translated, type Lang } from "@/content/lang";
+import { htmlLang, langOf, switchTo, isTranslated, type Lang } from "@/content/lang";
 import { ui } from "@/content/ui";
 
 const options: { lang: Lang; short: string; name: string }[] = [
@@ -15,7 +15,7 @@ export function LanguageSwitch({ light }: { light: boolean }) {
   const path = usePathname();
   const current = langOf(path);
   // Stay at the same scroll position when both languages show the same page.
-  const samePage = translated.includes(switchTo("en", path));
+  const samePage = isTranslated(switchTo("en", path));
 
   return (
     <div role="group" aria-label={ui[current].language} className={`toggle lang-switch ${light ? "bg-white/16" : "bg-mint"}`}>

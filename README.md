@@ -83,7 +83,7 @@ Company details, projects and most repeated text live in `src/content`, so one e
 - [x] Design system, header and footer
 - [x] Homepage in English and Hindi
 - [ ] Solar, PM Surya Ghar, solar panel and EV charging pages
-- [ ] Project case studies
+- [x] Projects page and project details
 - [ ] About, contact and guides
 - [ ] Enquiry form and launch
 

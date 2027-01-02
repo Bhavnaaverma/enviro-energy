@@ -2,8 +2,8 @@ export type Lang = "en" | "hi";
 
 export const htmlLang: Record<Lang, string> = { en: "en-IN", hi: "hi-IN" };
 
-// English pages that also exist in Hindi, at the same address under /hi/. Add a page here once it is translated.
-export const translated = ["/"];
+/** English pages that also exist in Hindi, at the same address under /hi/. Add a page here once it is translated. */
+export const isTranslated = (english: string) => english === "/" || english.startsWith("/projects/");
 
 export const langOf = (path: string): Lang => (/^\/hi(\/|$)/.test(path) ? "hi" : "en");
 
@@ -11,8 +11,11 @@ export const langOf = (path: string): Lang => (/^\/hi(\/|$)/.test(path) ? "hi" :
 export function switchTo(lang: Lang, path: string) {
   const english = path.replace(/^\/hi(?=\/|$)/, "") || "/";
   if (lang === "en") return english;
-  return translated.includes(english) ? `/hi${english}` : "/hi/";
+  return isTranslated(english) ? `/hi${english}` : "/hi/";
 }
+
+/** The Hindi address of an English page, or the English page while there is no translation. */
+export const localHref = (english: string, lang: Lang) => (lang === "hi" && isTranslated(english) ? `/hi${english}` : english);
 
 /** Canonical and hreflang links for a page that exists in both languages. */
 export const alternates = (lang: Lang, english: string) => ({

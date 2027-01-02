@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { company, telHref } from "@/content/company";
 import { footerNav, legalNav } from "@/content/routes";
-import { htmlLang, langOf } from "@/content/lang";
+import { htmlLang, langOf, localHref } from "@/content/lang";
 import { navLabel, ui } from "@/content/ui";
 import { Logo } from "./Logo";
 
@@ -24,7 +24,7 @@ export function Footer() {
         {footerNav.map((group) => (
           <nav key={group.title} aria-label={navLabel(group.title, lang)}>
             <p className="mb-2 font-semibold text-white">{navLabel(group.title, lang)}</p>
-            <ul>{group.links.map((l) => <li key={l.href}><Link href={l.href} className={link}>{navLabel(l.label, lang)}</Link></li>)}</ul>
+            <ul>{group.links.map((l) => <li key={l.href}><Link href={localHref(l.href, lang)} className={link}>{navLabel(l.label, lang)}</Link></li>)}</ul>
           </nav>
         ))}
         <div>
@@ -38,7 +38,7 @@ export function Footer() {
       </div>
       <div className="shell flex flex-wrap items-center justify-between gap-x-6 border-t border-white/15 py-5">
         <p>© 2026 {company.legalName}</p>
-        <ul className="flex gap-6">{legalNav.map((l) => <li key={l.href}><Link href={l.href} className={link}>{navLabel(l.label, lang)}</Link></li>)}</ul>
+        <ul className="flex gap-6">{legalNav.map((l) => <li key={l.href}><Link href={localHref(l.href, lang)} className={link}>{navLabel(l.label, lang)}</Link></li>)}</ul>
       </div>
     </footer>
   );
