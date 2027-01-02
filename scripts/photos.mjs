@@ -17,3 +17,12 @@ for (const file of fs.readdirSync("photos").filter((f) => /\.(jpe?g|png)$/i.test
     }),
   );
 }
+
+// Real photos of our own sites, cropped to 16:9 and never enlarged.
+for (const file of fs.readdirSync("photos/sites")) {
+  const { width, height } = await sharp(`photos/sites/${file}`).metadata();
+  const w = Math.min(width, Math.floor((height * 16) / 9));
+  const img = sharp(`photos/sites/${file}`).resize(w, Math.round((w * 9) / 16), { fit: "cover" });
+  const out = `public/photos/site-${path.parse(file).name}`;
+  await Promise.all([img.clone().avif({ quality: 65, effort: 5 }).toFile(`${out}.avif`), img.clone().webp({ quality: 82 }).toFile(`${out}.webp`)]);
+}
