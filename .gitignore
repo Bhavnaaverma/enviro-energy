@@ -18,3 +18,6 @@ AGENTS.md
 
 # Private business notes: never publish
 internal/
+
+# Company documents dropped in the project folder: this repository is public
+/*.pdf
